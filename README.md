@@ -1,49 +1,61 @@
 # E-commerce sales and operations dashboard
 
-An Excel analysis of 2,500 practice orders across 10 products. The dashboard separates the value of orders placed from revenue on orders marked delivered.
+An interactive Excel dashboard for **2,500 practice orders across 10 products**. It tracks how much order value reached delivery, which products generated revenue and where cancellations deserve a closer look.
 
-[Download the Excel workbook](Sales_Operations_Insights.xlsx)
+[Download the Excel project (ZIP)](https://github.com/piyushayy/ecommerce-sales-operations-dashboard/raw/refs/heads/main/Excel_Portfolio.zip) · [Open the full-size dashboard](assets/dashboard.png)
 
-## Explore the dashboard
+![Excel dashboard showing delivered revenue, payment methods, order status, delivered units, cancellations and revenue by order value](assets/dashboard.png)
 
-1. Open the workbook in desktop Excel. Start on **Business_Insights** for the full dataset, then switch to **dashboard**.
-2. Clear the filters on the Product, Payment Method and Order Category slicers to see all 2,500 orders.
-3. Select **Running shoes** only. Check that the cards show 264 orders, 232 delivered units and ₹416,591.60 in delivered revenue.
-4. Clear the filter to return to the full dataset. The summary and insights sheets always cover all orders.
+## Explore the workbook
 
-## What the numbers show
+1. Extract `Excel_Portfolio.zip` and open `Sales_Operations_Insights.xlsx` in desktop Excel. Use this page for the latest project notes.
+2. Open **dashboard** and clear the Product, Payment Method and Order Category slicers to match the preview.
+3. Select **Running shoes**. The cards should show **264 orders**, **₹416,591.60** in delivered revenue and **232 delivered units**.
+4. Clear the selection to restore all orders. **KPI_Summary** and **Business_Insights** always show the full dataset.
 
-| Measure | All orders | Interpretation |
-| --- | ---: | --- |
-| Net order value | ₹2,817,968.90 | Value after discounts across every order status |
-| Delivered revenue | ₹1,195,966.95 | Net value of the 1,060 delivered orders |
-| Average delivered order value | ₹1,128.27 | Delivered revenue divided by delivered orders |
-| Delivered units | 2,116 | Total quantity across delivered orders |
-| Cancelled | 403 (16.12%) | Share of all orders |
-| Returned | 348 (13.92%) | Share of all orders |
-| Processing or shipped | 689 (27.56%) | Orders still awaiting a final outcome |
+## What stands out
 
-### Where should the team focus?
+| Business question | Finding | Next step |
+| --- | --- | --- |
+| Which product leads revenue? | Running shoes earned 34.83% of delivered revenue. Resistance bands led by units, 233 versus 232 for running shoes. | Review stock by size for shoes and replenishment frequency for bands. |
+| Where are orders being cancelled? | Running shoes had 48 cancellations out of 264 orders (18.18%), 2.06 percentage points above the overall rate. | Compare cancellation reasons and stock availability before changing pricing. |
+| How do customers pay? | UPI accounted for 1,015 orders (40.60%). | Check payment attempt logs to measure checkout failures. |
+| How many orders are still open? | 349 were processing and 340 had shipped. Together they represent 27.56% of orders. | Collect promised and actual delivery dates to measure on-time delivery. |
 
-- **Inventory.** Running shoes account for 34.83% of delivered revenue. Review stock by size and compare replenishment times with demand before increasing purchases.
-- **Checkout.** UPI accounts for 1,015 orders (40.60%). Review payment attempt logs to see how often UPI payments fail. The order table alone cannot measure checkout failures.
-- **Fulfilment.** The 42.40% delivered share is a snapshot. With 689 orders still open and no promised delivery dates, the data cannot establish an on-time delivery rate.
-- **Cancellations.** Running shoes have 48 cancellations across 264 orders (18.18%), above the overall 16.12%. Collect cancellation reasons before recommending a change to pricing or delivery.
+## Sales and fulfilment
 
-## How the workbook works
+| Metric | All orders |
+| --- | ---: |
+| Gross order value | ₹3,125,946.00 |
+| Discounts | ₹307,977.10 |
+| Net order value | ₹2,817,968.90 |
+| Delivered revenue | ₹1,195,966.95 |
+| Average delivered order value | ₹1,128.27 |
+| Delivered units | 2,116 |
+
+**Net order value** uses quantity × unit price × (1 − discount). **Delivered revenue** includes only orders marked Delivered. Dividing it by the 1,060 delivered orders gives the average delivered order value.
+
+| Order status | Orders | Share of all orders |
+| --- | ---: | ---: |
+| Delivered | 1,060 | 42.40% |
+| Cancelled | 403 | 16.12% |
+| Processing | 349 | 13.96% |
+| Returned | 348 | 13.92% |
+| Shipped | 340 | 13.60% |
+| **Total** | **2,500** | **100.00%** |
+
+The delivered share is a snapshot. The workbook uses all orders as the denominator for both the cancellation and return rates. The data contains no product costs, so it cannot establish profitability.
+
+## Workbook guide
 
 | Worksheet | Purpose |
 | --- | --- |
-| raw_data | Original practice records |
-| cleaned_data | Excel table with calculated sales, discounts, order values, categories and delivered units |
-| KPI_audit | Checks for missing fields, invalid values and duplicate order IDs |
-| KPI_Summary | Full-dataset totals and rates |
-| pivot_tables | Aggregations for the dashboard |
-| dashboard | Eight KPI cards, six PivotCharts and three slicers |
-| Business_Insights | Findings, definitions and suggested follow-up checks |
+| `raw_data` | Original practice records |
+| `cleaned_data` | Excel table with calculated sales, discounts, order value tiers and delivered units |
+| `KPI_audit` | Checks for missing fields, invalid values and duplicate order IDs |
+| `KPI_Summary` | Full-dataset totals and rates |
+| `pivot_tables` | Product, payment, order status and value tier breakdowns |
+| `dashboard` | Eight KPI cards, six PivotCharts and three slicers |
+| `Business_Insights` | Findings, definitions and suggested follow-up checks |
 
-The calculation for each order is quantity × unit price × (1 − discount). Only delivered orders contribute to delivered revenue. The dashboard uses GETPIVOTDATA and SUMIF to read the filtered PivotTables. After changing the source table, use **Data → Refresh All** and repeat the checks above.
-
-## Validation
-
-The five status counts reconcile to 2,500 orders. Gross order value of ₹3,125,946.00 less ₹307,977.10 in discounts equals ₹2,817,968.90 in net order value. All amounts are in Indian rupees. This practice dataset contains no cost information, so revenue does not establish profit.
+The dashboard uses `GETPIVOTDATA` and `SUMIF` to read filtered PivotTables. After editing the order table, choose **Data → Refresh All**. Check that status counts add up to total orders and that gross order value less discounts equals net order value.
